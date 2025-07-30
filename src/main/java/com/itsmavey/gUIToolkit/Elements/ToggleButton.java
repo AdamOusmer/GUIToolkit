@@ -3,60 +3,80 @@ package com.itsmavey.gUIToolkit.Elements;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 
+import javax.swing.text.Position;
 import java.util.Objects;
 import java.util.function.BiConsumer;
 
 public class ToggleButton implements GuiElement {
 
     private final Icon icon;
-    private final Icon offIcon;
     private final BiConsumer<Player, ClickType> action;
     private boolean toggled;
 
-    public ToggleButton(Icon icon, BiConsumer<Player, ClickType> action, Icon offIcon, boolean initialState) {
+    private final int[] position = new int[2];
+
+    private final ToggleVisual visual;
+
+    public ToggleButton(Icon icon, int x, int y, ToggleVisual visual , boolean initialState, BiConsumer<Player, ClickType> action) {
         this.icon = Objects.requireNonNull(icon, "Icon cannot be null");
         this.action = Objects.requireNonNull(action, "Action cannot be null");
-        this.offIcon = offIcon;
+        this.visual = visual;
+
+        if (x < 0 || y < 0) {
+            throw new IllegalArgumentException("Position coordinates must be non-negative");
+        }
+
+        this.position[0] = x;
+        this.position[1] = y;
+
         this.toggled = initialState;
     }
 
-    public ToggleButton(Icon icon, BiConsumer<Player, ClickType> action, Icon offIcon) {
-        this(icon, action, offIcon, false);
+    public ToggleButton(Icon icon, int x, int y, ToggleVisual visual, BiConsumer<Player, ClickType> action) {
+        this(icon, x, y, visual, false, action);
     }
 
-    public ToggleButton(Icon icon, BiConsumer<Player, ClickType> action) {
-        this(icon, action, null, false);
+    public ToggleButton(Icon icon, int x, int y, BiConsumer<Player, ClickType> action) {
+        this(icon, x, y,  null , false, action);
     }
 
     public ToggleButton(ToggleButton toggleButton) {
-        this.icon = toggleButton.getDefaultIcon();
-        this.offIcon = toggleButton.getOffIcon();
+        this.icon = toggleButton.getIcon();
         this.action = toggleButton.action;
-        this.toggled = toggleButton.isToggled();
+        this.toggled = toggleButton.toggled;
+        this.visual = toggleButton.visual;
+
+        // Copy position
+        this.position[0] = toggleButton.position[0];
+        this.position[1] = toggleButton.position[1];
     }
 
     @Override
     public Icon getIcon() {
-
-    if (this.offIcon == null) {
-            return this.icon;
-        }
-        return this.toggled ? this.icon : this.offIcon;
+        return this.icon;
     }
 
     public Icon getDefaultIcon() {
         return this.icon;
     }
 
-    public Icon getOffIcon() {
-        return this.offIcon;
+    public ToggleVisual getVisual() {
+        return this.visual;
     }
 
     @Override
     public void onClick(Player player, ClickType clickType) {
         this.action.accept(player, clickType);
 
-        this.toggled = !toggled; // Toggle the state
+        this.toggled = !toggled;
+
+        if (this.visual != null) {
+            if (this.toggled) {
+                this.visual.enable();
+            } else {
+                this.visual.disable();
+            }
+        }
     }
 
     public boolean isToggled() {

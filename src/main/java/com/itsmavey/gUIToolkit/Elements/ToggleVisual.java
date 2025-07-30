@@ -23,28 +23,42 @@ public class ToggleVisual {
     private final Icon enabledIcon;
     private final Icon disabledIcon;
 
-    private final ToggleButton toggleButton;
+    private final int[] position = new int[2];
 
+    private Icon currentIcon;
 
-    public ToggleVisual(Icon enabledIcon, Icon disabledIcon, ToggleButton toggleButton) {
+    public ToggleVisual(Icon enabledIcon, Icon disabledIcon, int x, int y, boolean initialState) {
 
         this.enabledIcon = Objects.requireNonNullElse(enabledIcon, defaultEnabledIcon);
         this.disabledIcon = Objects.requireNonNullElse(disabledIcon, defaultDisabledIcon);
 
-        this.toggleButton = Objects.requireNonNull(toggleButton);
+        this.currentIcon = initialState ? enabledIcon : disabledIcon;
+
+        if (x < 0 || y < 0) {
+            throw new IllegalArgumentException("Position coordinates must be non-negative");
+        }
+
+        this.position[0] = x;
+        this.position[1] = y;
     }
 
     public ToggleVisual(ToggleVisual toggleVisual) {
         this.enabledIcon = toggleVisual.enabledIcon;
         this.disabledIcon = toggleVisual.disabledIcon;
-        this.toggleButton = toggleVisual.toggleButton;
+
+        this.currentIcon = toggleVisual.currentIcon;
     }
 
-    public Icon getEnabledIcon() {
-        return enabledIcon;
+    public void enable() {
+        this.currentIcon = this.enabledIcon;
     }
 
-    public Icon getDisabledIcon() {
-        return disabledIcon;
+    public void disable() {
+        this.currentIcon = this.disabledIcon;
     }
+
+    public Icon getIcon() {
+        return this.currentIcon;
+    }
+
 }
