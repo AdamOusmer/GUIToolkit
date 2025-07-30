@@ -11,30 +11,41 @@ public class IntButton implements GuiElement {
     private int value;
     private final Icon icon;
     private final BiConsumer<Player, ClickType> Action;
+
+    private final int[] position = new int[2];
+
     private final int minValue;
     private final int increment;
     private final boolean showAmount;
 
 
-    public IntButton(Icon icon, BiConsumer<Player, ClickType> action, int minValue, int increment, boolean showAmount) {
+    public IntButton(Icon icon, int x, int y, int increment, boolean showAmount, int minValue, BiConsumer<Player, ClickType> action) {
         this.icon = Objects.requireNonNull(icon);
-        this.Action = Objects.requireNonNull(action);
+        this.Action = action;
         this.minValue = minValue;
         this.increment = increment;
         this.value = 0;
         this.showAmount = showAmount;
+
+        if (x < 0 || y < 0) {
+            throw new IllegalArgumentException("Position coordinates must be non-negative");
+        }
+
+        this.position[0] = x;
+        this.position[1] = y;
+
     }
 
-    public IntButton(Icon icon, int increment, BiConsumer<Player, ClickType> action, boolean showAmount) {
-        this(icon, action, 0, increment, showAmount);
+    public IntButton(Icon icon, int x, int y, int increment, boolean showAmount, BiConsumer<Player, ClickType> action) {
+        this(icon, x, y, increment, showAmount, 0, action);
     }
 
-    public IntButton(Icon icon, BiConsumer<Player, ClickType> action, int minValue, boolean showAmount) {
-        this(icon, action, minValue, 1, showAmount);
+    public IntButton(Icon icon, int x, int y, boolean showAmount, int minValue, BiConsumer<Player, ClickType> action) {
+        this(icon, x, y, 1, showAmount, minValue, action);
     }
 
-    public IntButton(Icon icon, BiConsumer<Player, ClickType> action, boolean showAmount) {
-        this(icon, action, 0, 1, showAmount);
+    public IntButton(Icon icon, int x, int y, boolean showAmount, BiConsumer<Player, ClickType> action) {
+        this(icon, x, y, 0, showAmount, 1, action);
     }
 
 
@@ -45,6 +56,10 @@ public class IntButton implements GuiElement {
         this.value = intButton.value;
         this.increment = intButton.increment;
         this.showAmount = intButton.showAmount;
+
+        // Copy position
+        this.position[0] = intButton.position[0];
+        this.position[1] = intButton.position[1];
     }
 
     @Override
@@ -55,7 +70,9 @@ public class IntButton implements GuiElement {
     @Override
     public void onClick(Player player, ClickType clickType) {
 
-        this.Action.accept(player, clickType);
+        if (this.Action != null) {
+            this.Action.accept(player, clickType);
+        }
 
         if (clickType == ClickType.LEFT) {
             this.value += this.increment;
