@@ -4,6 +4,7 @@ import org.bukkit.Material;
 import net.kyori.adventure.text.Component;
 
 import java.util.List;
+import java.util.Objects;
 
 public class Icon {
 
@@ -19,7 +20,7 @@ public class Icon {
         this.TitleComponent = Component.text(title);
 
         this.lore = lore;
-        this.Material = material;
+        this.Material = Objects.requireNonNull(material, "Material cannot be null");
         this.amount = amount;
     }
 
@@ -86,4 +87,9 @@ public class Icon {
         this.amount = amount;
         return this.amount;
     }
+
+    public void setMaterial(Material material) {
+        this.Material = Objects.requireNonNull(material);
+    }
+
 }
