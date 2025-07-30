@@ -13,26 +13,28 @@ public class IntButton implements GuiElement {
     private final BiConsumer<Player, ClickType> Action;
     private final int minValue;
     private final int increment;
+    private final boolean showAmount;
 
 
-    public IntButton(Icon icon, BiConsumer<Player, ClickType> action, int minValue, int increment) {
+    public IntButton(Icon icon, BiConsumer<Player, ClickType> action, int minValue, int increment, boolean showAmount) {
         this.icon = Objects.requireNonNull(icon);
         this.Action = Objects.requireNonNull(action);
         this.minValue = minValue;
         this.increment = increment;
         this.value = 0;
+        this.showAmount = showAmount;
     }
 
-    public IntButton(Icon icon, int increment, BiConsumer<Player, ClickType> action) {
-        this(icon, action, 0, increment);
+    public IntButton(Icon icon, int increment, BiConsumer<Player, ClickType> action, boolean showAmount) {
+        this(icon, action, 0, increment, showAmount);
     }
 
-    public IntButton(Icon icon, BiConsumer<Player, ClickType> action, int minValue) {
-        this(icon, action, minValue, 1);
+    public IntButton(Icon icon, BiConsumer<Player, ClickType> action, int minValue, boolean showAmount) {
+        this(icon, action, minValue, 1, showAmount);
     }
 
-    public IntButton(Icon icon, BiConsumer<Player, ClickType> action) {
-        this(icon, action, 0, 1);
+    public IntButton(Icon icon, BiConsumer<Player, ClickType> action, boolean showAmount) {
+        this(icon, action, 0, 1, showAmount);
     }
 
 
@@ -42,6 +44,7 @@ public class IntButton implements GuiElement {
         this.minValue = intButton.minValue;
         this.value = intButton.value;
         this.increment = intButton.increment;
+        this.showAmount = intButton.showAmount;
     }
 
     @Override
@@ -62,6 +65,10 @@ public class IntButton implements GuiElement {
 
         if (this.value < minValue) {
             this.value = minValue;
+        }
+
+        if (this.showAmount) {
+            this.icon.setAmount(this.value);
         }
     }
 
