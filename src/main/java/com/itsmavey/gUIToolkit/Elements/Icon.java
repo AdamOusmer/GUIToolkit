@@ -27,6 +27,14 @@ public class Icon {
         this(title, lore, material, 1);
     }
 
+    public Icon(Icon icon) {
+        this.Title = icon.getTitle();
+        this.TitleComponent = icon.getTitleComponent();
+        this.lore = icon.getLore();
+        this.Material = icon.getMaterial();
+        this.amount = icon.getAmount();
+    }
+
     public Icon(Component title, List<String> lore, Material material, int amount) {
         this.TitleComponent = title;
         this.Title = title.toString();

@@ -28,6 +28,13 @@ public class ToggleButton implements GuiElement {
         this(icon, action, null, false);
     }
 
+    public ToggleButton(ToggleButton toggleButton) {
+        this.icon = toggleButton.getDefaultIcon();
+        this.offIcon = toggleButton.getOffIcon();
+        this.action = toggleButton.action;
+        this.toggled = toggleButton.isToggled();
+    }
+
     @Override
     public Icon getIcon() {
 
@@ -35,6 +42,10 @@ public class ToggleButton implements GuiElement {
             return this.icon;
         }
         return this.toggled ? this.icon : this.offIcon;
+    }
+
+    public Icon getDefaultIcon() {
+        return this.icon;
     }
 
     public Icon getOffIcon() {
@@ -47,7 +58,6 @@ public class ToggleButton implements GuiElement {
 
         this.toggled = !toggled; // Toggle the state
     }
-
 
     public boolean isToggled() {
         return this.toggled;
