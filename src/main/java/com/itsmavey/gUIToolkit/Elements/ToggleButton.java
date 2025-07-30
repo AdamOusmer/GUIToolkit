@@ -3,7 +3,6 @@ package com.itsmavey.gUIToolkit.Elements;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 
-import javax.swing.text.Position;
 import java.util.Objects;
 import java.util.function.BiConsumer;
 
@@ -81,5 +80,9 @@ public class ToggleButton implements GuiElement {
 
     public boolean isToggled() {
         return this.toggled;
+    }
+
+    public int[] getPosition() {
+        return new int[]{this.position[0], this.position[1]};
     }
 }

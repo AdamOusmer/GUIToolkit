@@ -61,4 +61,8 @@ public class ToggleVisual {
         return this.currentIcon;
     }
 
+    public int[] getPosition() {
+        return new int[]{this.position[0], this.position[1]};
+    }
+
 }

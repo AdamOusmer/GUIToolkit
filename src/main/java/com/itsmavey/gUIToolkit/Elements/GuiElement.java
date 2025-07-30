@@ -7,4 +7,5 @@ import org.bukkit.event.inventory.ClickType;
 public interface GuiElement {
     Icon getIcon();
     void onClick(Player player, ClickType clickType);
+    int[] getPosition();
 }
