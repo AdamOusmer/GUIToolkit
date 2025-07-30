@@ -12,19 +12,19 @@ public class IntButton implements GuiElement {
     private final Icon icon;
     private final BiConsumer<Player, ClickType> Action;
     private final int minValue;
-    private final int decrementValue;
+    private final int increment;
 
 
-    public IntButton(Icon icon, BiConsumer<Player, ClickType> action, int minValue, int decrementValue) {
+    public IntButton(Icon icon, BiConsumer<Player, ClickType> action, int minValue, int increment) {
         this.icon = Objects.requireNonNull(icon);
         this.Action = Objects.requireNonNull(action);
         this.minValue = minValue;
-        this.decrementValue = decrementValue;
+        this.increment = increment;
         this.value = 0;
     }
 
-    public IntButton(Icon icon, int decrementValue, BiConsumer<Player, ClickType> action) {
-        this(icon, action, 0, decrementValue);
+    public IntButton(Icon icon, int increment, BiConsumer<Player, ClickType> action) {
+        this(icon, action, 0, increment);
     }
 
     public IntButton(Icon icon, BiConsumer<Player, ClickType> action, int minValue) {
@@ -41,7 +41,7 @@ public class IntButton implements GuiElement {
         this.Action = intButton.Action;
         this.minValue = intButton.minValue;
         this.value = intButton.value;
-        this.decrementValue = intButton.decrementValue;
+        this.increment = intButton.increment;
     }
 
     @Override
@@ -55,9 +55,9 @@ public class IntButton implements GuiElement {
         this.Action.accept(player, clickType);
 
         if (clickType == ClickType.LEFT) {
-            this.value++;
+            this.value += this.increment;
         } else if (clickType == ClickType.RIGHT) {
-            this.value--;
+            this.value -= this.increment;
         }
 
         if (this.value < minValue) {
