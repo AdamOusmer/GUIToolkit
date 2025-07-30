@@ -69,4 +69,13 @@ public class Icon {
         this.TitleComponent = title;
         this.Title = title.toString();
     }
+
+    public void setLore(List<String> lore) {
+        this.lore = lore;
+    }
+
+    public int setAmount(int amount) {
+        this.amount = amount;
+        return this.amount;
+    }
 }
