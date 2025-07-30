@@ -1,10 +1,10 @@
 package com.itsmavey.gUIToolkit.Elements;
 
-import org.bukkit.inventory.ItemStack;
+import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
 
-import java.util.function.BiConsumer;
 
 public interface GuiElement {
     Icon getIcon();
-    void onClick();
+    void onClick(Player player, ClickType clickType);
 }
