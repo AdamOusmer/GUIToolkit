@@ -14,9 +14,9 @@ public class ToggleButton implements GuiElement {
     private boolean toggled;
 
     public ToggleButton(Icon icon, BiConsumer<Player, ClickType> action, Icon offIcon, boolean initialState) {
-        this.icon = icon;
+        this.icon = Objects.requireNonNull(icon, "Icon cannot be null");
+        this.action = Objects.requireNonNull(action, "Action cannot be null");
         this.offIcon = offIcon;
-        this.action = action;
         this.toggled = initialState;
     }
 
@@ -37,12 +37,17 @@ public class ToggleButton implements GuiElement {
         return this.toggled ? this.icon : this.offIcon;
     }
 
+    public Icon getOffIcon() {
+        return this.offIcon;
+    }
+
     @Override
     public void onClick(Player player, ClickType clickType) {
         this.action.accept(player, clickType);
 
         this.toggled = !toggled; // Toggle the state
     }
+
 
     public boolean isToggled() {
         return this.toggled;
