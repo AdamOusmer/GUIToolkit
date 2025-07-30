@@ -1,95 +1,107 @@
 package com.itsmavey.gUIToolkit.Elements;
 
-import org.bukkit.Material;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.List;
 import java.util.Objects;
 
 public class Icon {
 
-    private String Title;
-    private Component TitleComponent;
-    private List<String> lore;
+    private static final LegacyComponentSerializer LEGACY_SERIALIZER = LegacyComponentSerializer.legacySection();
+    private ItemStack itemStack;
 
-    private Material Material;
-    private int amount;
+    public Icon(String title, List<String> lore, ItemStack itemStack, int amount) {
+        this.itemStack = Objects.requireNonNull(itemStack);
 
-    public Icon(String title, List<String> lore, Material material, int amount) {
-        this.Title = title;
-        this.TitleComponent = Component.text(title);
+        this.itemStack.setAmount(amount);
 
-        this.lore = lore;
-        this.Material = Objects.requireNonNull(material, "Material cannot be null");
-        this.amount = amount;
+        ItemMeta itemMeta = itemStack.getItemMeta();
+
+        if (itemMeta != null) {
+            itemMeta.setDisplayName(title);
+            itemMeta.setLore(lore);
+            this.itemStack.setItemMeta(itemMeta);
+        }
     }
 
-    public Icon(String title, List<String> lore, Material material) {
-        this(title, lore, material, 1);
+    public Icon(String title, List<String> lore, ItemStack itemStack) {
+        this(title, lore, itemStack, 1);
     }
 
-    public Icon(Icon icon) {
-        this.Title = icon.getTitle();
-        this.TitleComponent = icon.getTitleComponent();
-        this.lore = icon.getLore();
-        this.Material = icon.getMaterial();
-        this.amount = icon.getAmount();
+    public Icon(Component title, List<String> lore, ItemStack itemStack, int amount) {
+        this.itemStack = Objects.requireNonNull(itemStack);
+
+        this.itemStack.setAmount(amount);
+
+        ItemMeta itemMeta = itemStack.getItemMeta();
+
+        if (itemMeta != null) {
+            itemMeta.setDisplayName(LEGACY_SERIALIZER.serialize(title));
+            itemMeta.setLore(lore);
+            this.itemStack.setItemMeta(itemMeta);
+        }
     }
 
-    public Icon(Component title, List<String> lore, Material material, int amount) {
-        this.TitleComponent = title;
-        this.Title = title.toString();
-
-        this.lore = lore;
-        this.Material = material;
-        this.amount = amount;
-    }
-
-    public Icon(Component title, List<String> lore, Material material) {
-        this(title, lore, material, 1);
+    public Icon(Component title, List<String> lore, ItemStack itemStack) {
+        this(title, lore, itemStack, 1);
     }
 
     public String getTitle() {
-        return this.Title;
-    }
-
-    public Component getTitleComponent() {
-        return this.TitleComponent;
+        ItemMeta itemMeta = this.itemStack.getItemMeta();
+        return itemMeta != null ? itemMeta.getDisplayName() : "";
     }
 
     public List<String> getLore() {
-        return this.lore;
+        ItemMeta itemMeta = this.itemStack.getItemMeta();
+        return itemMeta != null ? itemMeta.getLore() : List.of();
     }
 
-    public Material getMaterial() {
-        return this.Material;
+    public ItemStack getItemStack() {
+        return this.itemStack;
     }
 
     public int getAmount() {
-        return this.amount;
+        return this.itemStack.getAmount();
     }
 
     public void setTitle(String title) {
-        this.Title = title;
-        this.TitleComponent = Component.text(title);
+        ItemMeta itemMeta = this.itemStack.getItemMeta();
+        if (itemMeta != null) {
+            itemMeta.setDisplayName(title);
+            this.itemStack.setItemMeta(itemMeta);
+        }
     }
 
     public void setTitle(Component title) {
-        this.TitleComponent = title;
-        this.Title = title.toString();
+        ItemMeta itemMeta = this.itemStack.getItemMeta();
+        String legacyTitle = LEGACY_SERIALIZER.serialize(title);
+        if (itemMeta != null) {
+            itemMeta.setDisplayName(legacyTitle);
+            this.itemStack.setItemMeta(itemMeta);
+        }
     }
 
     public void setLore(List<String> lore) {
-        this.lore = lore;
+        ItemMeta itemMeta = this.itemStack.getItemMeta();
+        if (itemMeta != null) {
+            itemMeta.setLore(lore);
+            this.itemStack.setItemMeta(itemMeta);
+        }
     }
 
     public int setAmount(int amount) {
-        this.amount = amount;
-        return this.amount;
+        if (amount < 1) {
+            throw new IllegalArgumentException("Amount must be at least 1");
+        }
+        this.itemStack.setAmount(amount);
+        return this.itemStack.getAmount();
     }
 
-    public void setMaterial(Material material) {
-        this.Material = Objects.requireNonNull(material);
+    public void setItemStack(ItemStack itemStack) {
+        this.itemStack = Objects.requireNonNull(itemStack);
     }
 
 }
