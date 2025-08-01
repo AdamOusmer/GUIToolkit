@@ -6,7 +6,7 @@ import org.bukkit.event.inventory.ClickType;
 import java.util.Objects;
 import java.util.function.BiConsumer;
 
-public class ToggleButton implements GuiElement {
+public class Button implements GuiElement {
 
     private final Icon icon;
     private final BiConsumer<Player, ClickType> action;
@@ -16,7 +16,7 @@ public class ToggleButton implements GuiElement {
 
     private final ToggleVisual visual;
 
-    public ToggleButton(Icon icon, int x, int y, ToggleVisual visual , boolean initialState, BiConsumer<Player, ClickType> action) {
+    public Button(Icon icon, int x, int y, ToggleVisual visual , boolean initialState, BiConsumer<Player, ClickType> action) {
         this.icon = Objects.requireNonNull(icon, "Icon cannot be null");
         this.action = Objects.requireNonNull(action, "Action cannot be null");
         this.visual = visual;
@@ -31,23 +31,23 @@ public class ToggleButton implements GuiElement {
         this.toggled = initialState;
     }
 
-    public ToggleButton(Icon icon, int x, int y, ToggleVisual visual, BiConsumer<Player, ClickType> action) {
+    public Button(Icon icon, int x, int y, ToggleVisual visual, BiConsumer<Player, ClickType> action) {
         this(icon, x, y, visual, false, action);
     }
 
-    public ToggleButton(Icon icon, int x, int y, BiConsumer<Player, ClickType> action) {
+    public Button(Icon icon, int x, int y, BiConsumer<Player, ClickType> action) {
         this(icon, x, y,  null , false, action);
     }
 
-    public ToggleButton(ToggleButton toggleButton) {
-        this.icon = toggleButton.getIcon();
-        this.action = toggleButton.action;
-        this.toggled = toggleButton.toggled;
-        this.visual = toggleButton.visual;
+    public Button(Button button) {
+        this.icon = button.getIcon();
+        this.action = button.action;
+        this.toggled = button.toggled;
+        this.visual = button.visual;
 
         // Copy position
-        this.position[0] = toggleButton.position[0];
-        this.position[1] = toggleButton.position[1];
+        this.position[0] = button.position[0];
+        this.position[1] = button.position[1];
     }
 
     @Override
