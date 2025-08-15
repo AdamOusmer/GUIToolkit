@@ -4,6 +4,7 @@ import com.itsmavey.gUIToolkit.Elements.GuiElement;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.Inventory;
 
 import java.util.Objects;
@@ -83,12 +84,17 @@ public class Pane implements GuiPanes {
     public void refresh(int x, int y) {
         int slot = x + (y * this.type.getColumns());
 
+        this.refresh(slot);
+    }
+
+    @Override
+    public void refresh(int slot) {
         if (slot < 0 || slot >= this.inventory.getSize()) {
-            throw new IllegalArgumentException("Element position is out of bounds for the inventory size.");
+            throw new IllegalArgumentException("Slot is out of bounds for the inventory size.");
         }
 
         if (this.elements[slot] == null) {
-            throw new IllegalArgumentException("No element exists at this position to refresh.");
+            throw new IllegalArgumentException("No element exists at this slot to refresh.");
         }
 
         this.inventory.setItem(slot, this.elements[slot].getIcon().getItemStack());
@@ -106,5 +112,31 @@ public class Pane implements GuiPanes {
     @Override
     public Inventory getInventory() {
         return this.inventory;
+    }
+
+    @Override
+    public Types getType() {
+        return this.type;
+    }
+
+    @Override
+    public void onclick(Player player, ClickType clickType, int slot) {
+        if (player == null || !player.isOnline()) {
+            throw new IllegalArgumentException("Player cannot be null or offline.");
+        }
+
+        if (slot < 0 || slot >= this.inventory.getSize()) {
+            throw new IllegalArgumentException("Slot is out of bounds for the inventory size.");
+        }
+
+        GuiElement element = this.elements[slot];
+
+        if (element != null) {
+            element.onClick(player, clickType);
+
+            this.refresh(slot);
+        } else {
+            player.sendMessage("No element found at this slot.");
+        }
     }
 }
