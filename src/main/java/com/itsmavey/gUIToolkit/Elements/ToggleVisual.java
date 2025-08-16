@@ -3,6 +3,7 @@ package com.itsmavey.gUIToolkit.Elements;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
@@ -10,13 +11,13 @@ public class ToggleVisual {
 
     private static final Icon defaultEnabledIcon = new Icon(
             "Enabled",
-            List.of("This toggle is enabled"),
+            Arrays.asList("This toggle is enabled"), // Remplacement de List.of
             new ItemStack(Material.INK_SACK, 1, (short) 2) // Green dye
     );
 
     private static final Icon defaultDisabledIcon = new Icon(
             "Disabled",
-            List.of("This toggle is disabled"),
+            Arrays.asList("This toggle is disabled"), // Remplacement de List.of
             new ItemStack(Material.INK_SACK, 1, (short) 5) // Purple dye for same shape
     );
 
@@ -29,8 +30,8 @@ public class ToggleVisual {
 
     public ToggleVisual(Icon enabledIcon, Icon disabledIcon, int x, int y, boolean initialState) {
 
-        this.enabledIcon = Objects.requireNonNullElse(enabledIcon, defaultEnabledIcon);
-        this.disabledIcon = Objects.requireNonNullElse(disabledIcon, defaultDisabledIcon);
+        this.enabledIcon = enabledIcon != null ? enabledIcon : defaultEnabledIcon; // Remplacement de Objects.requireNonNullElse
+        this.disabledIcon = disabledIcon != null ? disabledIcon : defaultDisabledIcon; // Remplacement de Objects.requireNonNullElse
 
         this.currentIcon = initialState ? enabledIcon : disabledIcon;
 

@@ -5,6 +5,7 @@ import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
@@ -56,7 +57,7 @@ public class Icon {
 
     public List<String> getLore() {
         ItemMeta itemMeta = this.itemStack.getItemMeta();
-        return itemMeta != null ? itemMeta.getLore() : List.of();
+        return itemMeta != null ? itemMeta.getLore() : Arrays.asList(); // Replaced List.of
     }
 
     public ItemStack getItemStack() {
