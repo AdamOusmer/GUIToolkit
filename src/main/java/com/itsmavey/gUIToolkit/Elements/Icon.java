@@ -4,6 +4,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import com.itsmavey.gUIToolkit.utils.SkullUtils;
 
 import java.util.Arrays;
 import java.util.List;
@@ -13,6 +14,10 @@ public class Icon {
 
     private static final LegacyComponentSerializer LEGACY_SERIALIZER = LegacyComponentSerializer.legacySection();
     private ItemStack itemStack;
+
+    public static ItemStack getHead(String base64) {
+        return SkullUtils.itemWithBase64(SkullUtils.createSkull(), base64);
+    }
 
     public Icon(String title, List<String> lore, ItemStack itemStack, int amount) {
         this.itemStack = Objects.requireNonNull(itemStack);
