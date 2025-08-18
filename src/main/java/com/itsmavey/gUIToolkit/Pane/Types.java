@@ -3,19 +3,19 @@ package com.itsmavey.gUIToolkit.Pane;
 import org.bukkit.event.inventory.InventoryType;
 
 public enum Types {
-    CHEST(3, 9),
-    DOUBLE_CHEST(6, 9),
+    CHEST(9, 3),
+    DOUBLE_CHEST(9, 6),
     DISPENSER(3, 3),
     DROPPER(3, 3),
-    FURNACE(1, 2),
+    FURNACE(2, 1),
     WORKBENCH(3, 3),
-    HOPPER(1, 5),
-    PLAYER(4, 9);
+    HOPPER(5, 1),
+    PLAYER(9, 4);
 
     private final int rows;
     private final int columns;
 
-    Types(int rows, int columns) {
+    Types(int columns, int rows) {
         this.rows = rows;
         this.columns = columns;
     }

@@ -80,6 +80,7 @@ public class Pane implements GuiPanes {
         }
 
         int slot = element.getPosition()[0] + (element.getPosition()[1] * this.type.getColumns());
+        System.out.println("Slot " + slot + " added");
 
         if (slot < 0 || slot >= this.inventory.getSize()) {
             throw new IllegalArgumentException("Element position is out of bounds for the inventory size.");
