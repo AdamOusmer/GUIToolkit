@@ -29,6 +29,15 @@ public enum Types {
     }
 
     public InventoryType toBukkitType() {
+        if (this.name().contains("CHEST")) {
+            return InventoryType.CHEST;
+        }
+
         return InventoryType.valueOf(this.name());
     }
+
+    public int getSize() {
+        return rows * columns;
+    }
+
 }

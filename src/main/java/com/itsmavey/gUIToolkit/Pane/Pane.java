@@ -23,21 +23,45 @@ public class Pane implements GuiPanes {
     public Pane(Types type, String title) {
         this.type = type;
         this.title = title;
-        this.inventory = org.bukkit.Bukkit.createInventory(this, this.type.toBukkitType(), this.title);
+
+        if (type == Types.CHEST || type == Types.DOUBLE_CHEST) {
+
+            this.inventory = org.bukkit.Bukkit.createInventory(this, type.getSize(), title);
+
+        } else {
+            this.inventory = org.bukkit.Bukkit.createInventory(this, type.toBukkitType(), title);
+        }
+
         this.elements = new GuiElement[this.inventory.getSize() + 1];
     }
 
     public Pane(Types type, Component component) {
         this.type = Objects.requireNonNull(type);
         this.title = LEGACY_SERIALIZER.serialize(Objects.requireNonNull(component));
-        this.inventory = org.bukkit.Bukkit.createInventory(this, this.type.toBukkitType(), this.title);
+
+        if (type == Types.CHEST || type == Types.DOUBLE_CHEST) {
+
+            this.inventory = org.bukkit.Bukkit.createInventory(this, type.getSize(), title);
+
+        } else {
+            this.inventory = org.bukkit.Bukkit.createInventory(this, type.toBukkitType(), title);
+        }
+
         this.elements = new GuiElement[this.inventory.getSize() + 1];
     }
 
     public Pane(Types type) {
         this.type = type;
         this.title = type.name();
-        this.inventory = org.bukkit.Bukkit.createInventory(this, this.type.toBukkitType());
+
+        if (type == Types.CHEST || type == Types.DOUBLE_CHEST) {
+
+            this.inventory = org.bukkit.Bukkit.createInventory(this, type.getSize(), title);
+
+        } else {
+            this.inventory = org.bukkit.Bukkit.createInventory(this, type.toBukkitType(), title);
+        }
+
         this.elements = new GuiElement[this.inventory.getSize() + 1];
     }
 
