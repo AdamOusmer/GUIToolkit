@@ -159,8 +159,6 @@ public class Pane implements GuiPanes {
             element.onClick(player, clickType);
 
             this.refresh(slot);
-        } else {
-            player.sendMessage("No element found at this slot.");
         }
     }
 }
