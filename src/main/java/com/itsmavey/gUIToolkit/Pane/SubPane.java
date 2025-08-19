@@ -27,19 +27,11 @@ public class SubPane implements GuiPanes {
 
         int midColumns = type.getColumns() / 2;
 
-        System.out.println("column: " + Math.max(midColumns, 0) + " row: " + Math.max(type.getColumns(), 0) + " slot: " + (midColumns + type.getColumns() * (type.getRows() - 1)));
-
         Button backButton = new Button(SubPane.icon, Math.max(midColumns, 0), Math.max(type.getRows() - 1, 0), (player, clickType) -> {
             this.parentPane.show(player);
         });
 
-        // Send message to console
-
-        System.out.println("SubPane created with parent");
-
         this.childPane.addElement(backButton);
-
-        System.out.println("SubPane created with parent");
 
     }
 
