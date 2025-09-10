@@ -1,4 +1,4 @@
-package com.itsmavey.gUIToolkit.Pane;
+package com.itsmavey.GUIToolkit.Pane;
 
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
@@ -8,8 +8,6 @@ import org.bukkit.inventory.InventoryHolder;
 
 public interface GuiPanes extends InventoryHolder {
     void show(Player player);
-    void refresh(int x, int y);
-    void refresh(int slot);
     void refresh();
     Types getType();
     Inventory getInventory();
