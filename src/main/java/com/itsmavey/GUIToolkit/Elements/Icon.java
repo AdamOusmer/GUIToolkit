@@ -1,12 +1,13 @@
-package com.itsmavey.gUIToolkit.Elements;
+package com.itsmavey.GUIToolkit.Elements;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
-import com.itsmavey.gUIToolkit.utils.SkullUtils;
+import com.itsmavey.GUIToolkit.utils.SkullUtils;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -19,7 +20,7 @@ public class Icon {
         return SkullUtils.itemWithBase64(SkullUtils.createSkull(), base64);
     }
 
-    public Icon(String title, List<String> lore, ItemStack itemStack, int amount) {
+    public Icon(String title, ItemStack itemStack, int amount, String... lore) {
         this.itemStack = Objects.requireNonNull(itemStack);
 
         this.itemStack.setAmount(amount);
@@ -28,16 +29,16 @@ public class Icon {
 
         if (itemMeta != null) {
             itemMeta.setDisplayName(title);
-            itemMeta.setLore(lore);
+            itemMeta.setLore(Arrays.asList(lore));
             this.itemStack.setItemMeta(itemMeta);
         }
     }
 
-    public Icon(String title, List<String> lore, ItemStack itemStack) {
-        this(title, lore, itemStack, 1);
+    public Icon(String title, ItemStack itemStack, String... lore) {
+        this(title, itemStack, 1, lore);
     }
 
-    public Icon(Component title, List<String> lore, ItemStack itemStack, int amount) {
+    public Icon(Component title, ItemStack itemStack, int amount, String... lore) {
         this.itemStack = Objects.requireNonNull(itemStack);
 
         this.itemStack.setAmount(amount);
@@ -46,13 +47,13 @@ public class Icon {
 
         if (itemMeta != null) {
             itemMeta.setDisplayName(LEGACY_SERIALIZER.serialize(title));
-            itemMeta.setLore(lore);
+            itemMeta.setLore(Arrays.asList(lore));
             this.itemStack.setItemMeta(itemMeta);
         }
     }
 
-    public Icon(Component title, List<String> lore, ItemStack itemStack) {
-        this(title, lore, itemStack, 1);
+    public Icon(Component title, ItemStack itemStack, String... lore) {
+        this(title, itemStack, 1, lore);
     }
 
     public String getTitle() {
@@ -62,7 +63,7 @@ public class Icon {
 
     public List<String> getLore() {
         ItemMeta itemMeta = this.itemStack.getItemMeta();
-        return itemMeta != null ? itemMeta.getLore() : Arrays.asList(); // Replaced List.of
+        return itemMeta != null ? itemMeta.getLore() : Collections.emptyList(); // Replaced List.of
     }
 
     public ItemStack getItemStack() {
@@ -90,10 +91,10 @@ public class Icon {
         }
     }
 
-    public void setLore(List<String> lore) {
+    public void setLore(String... lore) {
         ItemMeta itemMeta = this.itemStack.getItemMeta();
         if (itemMeta != null) {
-            itemMeta.setLore(lore);
+            itemMeta.setLore(Arrays.asList(lore));
             this.itemStack.setItemMeta(itemMeta);
         }
     }
