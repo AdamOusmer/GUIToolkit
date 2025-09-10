@@ -1,8 +1,6 @@
-package com.itsmavey.gUIToolkit;
+package com.itsmavey.GUIToolkit;
 
-import com.itsmavey.gUIToolkit.Listeners.GlobalListener;
-import com.itsmavey.gUIToolkit.Pane.Pane;
-import com.itsmavey.gUIToolkit.Pane.Types;
+import com.itsmavey.GUIToolkit.Listeners.GlobalListener;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class GUIToolkit extends JavaPlugin {

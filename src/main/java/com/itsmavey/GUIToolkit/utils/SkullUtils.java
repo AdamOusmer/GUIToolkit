@@ -1,4 +1,4 @@
-package com.itsmavey.gUIToolkit.utils;
+package com.itsmavey.GUIToolkit.utils;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
 import org.bukkit.Bukkit;
