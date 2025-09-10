@@ -1,4 +1,4 @@
-package com.itsmavey.gUIToolkit.Pane;
+package com.itsmavey.GUIToolkit.Pane;
 
 import org.bukkit.event.inventory.InventoryType;
 
