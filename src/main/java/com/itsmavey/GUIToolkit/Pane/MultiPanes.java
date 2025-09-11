@@ -1,8 +1,5 @@
-package com.itsmavey.gUIToolkit.Pane;
+package com.itsmavey.GUIToolkit.Pane;
 
-import com.itsmavey.gUIToolkit.Elements.Button;
-import com.itsmavey.gUIToolkit.Elements.GuiElement;
-import com.itsmavey.gUIToolkit.Elements.Icon;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.Inventory;
@@ -43,28 +40,6 @@ public class MultiPanes implements GuiPanes {
     @Override
     public void show(Player player) {
 
-    }
-
-    @Override
-    public void refresh(int x, int y) {
-       GuiPanes pane =  this.panes.get(this.currentPane);
-
-        if (pane == null) {
-            throw new IllegalArgumentException("No pane exists at this slot.");
-        }
-
-        pane.refresh(x, y);
-    }
-
-    @Override
-    public void refresh(int slot) {
-        GuiPanes pane = this.panes.get(currentPane);
-
-        if (pane == null) {
-            throw new IllegalArgumentException("No pane exists at this slot.");
-        }
-
-        pane.refresh(slot);
     }
 
     @Override

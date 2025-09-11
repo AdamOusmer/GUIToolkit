@@ -1,6 +1,6 @@
-package com.itsmavey.gUIToolkit.Pane;
+package com.itsmavey.GUIToolkit.Pane;
 
-import com.itsmavey.gUIToolkit.Elements.GuiElement;
+import com.itsmavey.GUIToolkit.Elements.GuiElement;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.entity.Player;
@@ -65,7 +65,6 @@ public class Pane implements GuiPanes {
         this.elements = new GuiElement[this.inventory.getSize() + 1];
     }
 
-
     public Pane(Types type, Inventory inventory) {
         this.type = Objects.requireNonNull(type);
         this.title = inventory.getTitle();
@@ -75,24 +74,21 @@ public class Pane implements GuiPanes {
 
 
     public void addElement(GuiElement element) {
+
         if (element == null) {
             throw new IllegalArgumentException("Element cannot be null.");
         }
 
-        int slot = element.getPosition()[0] + (element.getPosition()[1] * this.type.getColumns());
-        System.out.println("Slot " + slot + " added");
+        int slot = element.getSlot();
 
-        if (slot < 0 || slot >= this.inventory.getSize()) {
-            throw new IllegalArgumentException("Element position is out of bounds for the inventory size.");
+        if (slot < 0 || slot >= this.elements.length) {
+            throw new IndexOutOfBoundsException("Element position is out of bounds for this pane.");
         }
-
-        if (this.elements[slot] != null) {
-            throw new IllegalArgumentException("An element already exists at this position.");
-        }
-
-        this.inventory.setItem(slot, element.getIcon().getItemStack());
 
         this.elements[slot] = element;
+
+        this.refresh(slot);
+
     }
 
     @Override
@@ -105,33 +101,30 @@ public class Pane implements GuiPanes {
         player.openInventory(this.inventory);
     }
 
-    @Override
-    public void refresh(int x, int y) {
-        int slot = x + (y * this.type.getColumns());
+    private void refresh(int slot) {
 
-        this.refresh(slot);
-    }
+        this.inventory.setItem(slot, this.elements[slot].render());
 
-    @Override
-    public void refresh(int slot) {
-        if (slot < 0 || slot >= this.inventory.getSize()) {
-            throw new IllegalArgumentException("Slot is out of bounds for the inventory size.");
-        }
-
-        if (this.elements[slot] == null) {
-            throw new IllegalArgumentException("No element exists at this slot to refresh.");
-        }
-
-        this.inventory.setItem(slot, this.elements[slot].getIcon().getItemStack());
     }
 
     @Override
     public void refresh() {
+
         for (int i = 0; i < this.elements.length; i++) {
             if (this.elements[i] != null) {
-                this.inventory.setItem(i, this.elements[i].getIcon().getItemStack());
+                this.refresh(i);
             }
         }
+
+        this.inventory.getViewers().forEach(viewer -> {
+            if (viewer instanceof Player) {
+
+                Player p = (Player) viewer;
+
+                p.updateInventory();
+            }
+
+        });
     }
 
     @Override
@@ -146,20 +139,17 @@ public class Pane implements GuiPanes {
 
     @Override
     public void onclick(Player player, ClickType clickType, int slot) {
-        if (player == null || !player.isOnline()) {
-            throw new IllegalArgumentException("Player cannot be null or offline.");
-        }
 
-        if (slot < 0 || slot >= this.inventory.getSize()) {
-            throw new IllegalArgumentException("Slot is out of bounds for the inventory size.");
+        if (slot < 0 || slot >= this.elements.length) {
+            return;
         }
 
         GuiElement element = this.elements[slot];
 
         if (element != null) {
             element.onClick(player, clickType);
-
             this.refresh(slot);
         }
+
     }
 }
