@@ -149,6 +149,7 @@ public class Pane implements GuiPanes {
         if (element != null) {
             element.onClick(player, clickType);
             this.refresh(slot);
+            player.updateInventory();
         }
 
     }

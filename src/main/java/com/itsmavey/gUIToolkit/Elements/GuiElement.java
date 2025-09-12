@@ -37,7 +37,6 @@ public abstract class GuiElement<T> {
         this.slot = slot(x, y);
     }
 
-    public abstract void setValue(Boolean value);
     public abstract void setValue(T value);
 
     public void onClick(Player player, ClickType clickType) {
