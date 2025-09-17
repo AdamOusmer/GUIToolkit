@@ -5,6 +5,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.ItemStack;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.function.BiConsumer;
 
 
@@ -49,8 +51,12 @@ public abstract class GuiElement<T> {
         return this.icon.getItemStack();
     }
 
-    public void setLore(String... lore) {
+    public void setLore(List<String> lore) {
         this.icon.setLore(lore);
+    }
+
+    public void setLore(String... lore) {
+        this.setLore(Arrays.asList(lore));
     }
 
     public void setTitle(String title) {

@@ -6,6 +6,7 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 
+import java.util.List;
 import java.util.function.BiConsumer;
 
 public class Button extends GuiElement<Boolean> {
@@ -71,6 +72,10 @@ public class Button extends GuiElement<Boolean> {
     }
 
     public void setLoreAlternate(String... loreAlternate) {
+        this.alternateIcon.setLore(loreAlternate);
+    }
+
+    public void setLoreAlternate(List<String> loreAlternate) {
         this.alternateIcon.setLore(loreAlternate);
     }
 

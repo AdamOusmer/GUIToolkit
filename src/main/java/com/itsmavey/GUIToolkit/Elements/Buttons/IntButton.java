@@ -5,6 +5,7 @@ import com.itsmavey.GUIToolkit.Elements.Icon;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 
+import java.util.List;
 import java.util.function.BiConsumer;
 
 public class IntButton extends GuiElement<Integer> {
@@ -26,19 +27,26 @@ public class IntButton extends GuiElement<Integer> {
     @Override
     public void setValue(Integer value) {
         this.value = value;
+
+        List<String> lore = this.getIcon().getLore();
+
+        lore.set(0, "§7Value: §e" + value);
+
         super.setAmount(value);
     }
 
     @Override
     public void onClick(Player player, ClickType clickType) {
 
+        int value = this.value;
+
         if (clickType.isLeftClick()) {
-            this.value++;
+            value++;
         } else if (clickType.isRightClick()) {
-            this.value = Math.max(0, this.value - 1);
+            value = Math.max(0, this.value - 1);
         }
 
-        super.setAmount(this.value);
+        this.setAmount(value);
 
         super.onClick(player, clickType);
     }

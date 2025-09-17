@@ -21,6 +21,10 @@ public class Icon {
     }
 
     public Icon(String title, ItemStack itemStack, int amount, String... lore) {
+        this(title, itemStack, amount, Arrays.asList(lore));
+    }
+
+    public Icon(String title, ItemStack itemStack, int amount, List<String> lore) {
         this.itemStack = Objects.requireNonNull(itemStack);
 
         this.itemStack.setAmount(amount);
@@ -29,16 +33,25 @@ public class Icon {
 
         if (itemMeta != null) {
             itemMeta.setDisplayName(title);
-            itemMeta.setLore(Arrays.asList(lore));
+            itemMeta.setLore(lore);
             this.itemStack.setItemMeta(itemMeta);
         }
     }
+
 
     public Icon(String title, ItemStack itemStack, String... lore) {
         this(title, itemStack, 1, lore);
     }
 
+    public Icon(String title, ItemStack itemStack, List<String> lore) {
+        this(title, itemStack, 1, lore);
+    }
+
     public Icon(Component title, ItemStack itemStack, int amount, String... lore) {
+        this(title, itemStack, amount, Arrays.asList(lore));
+    }
+
+    public Icon(Component title, ItemStack itemStack, int amount, List<String> lore) {
         this.itemStack = Objects.requireNonNull(itemStack);
 
         this.itemStack.setAmount(amount);
@@ -47,7 +60,7 @@ public class Icon {
 
         if (itemMeta != null) {
             itemMeta.setDisplayName(LEGACY_SERIALIZER.serialize(title));
-            itemMeta.setLore(Arrays.asList(lore));
+            itemMeta.setLore(lore);
             this.itemStack.setItemMeta(itemMeta);
         }
     }
@@ -91,20 +104,23 @@ public class Icon {
         }
     }
 
-    public void setLore(String... lore) {
+    public void setLore(List<String> lore) {
         ItemMeta itemMeta = this.itemStack.getItemMeta();
         if (itemMeta != null) {
-            itemMeta.setLore(Arrays.asList(lore));
+            itemMeta.setLore(lore);
             this.itemStack.setItemMeta(itemMeta);
         }
     }
 
-    public int setAmount(int amount) {
+    public void setLore(String... lore) {
+        this.setLore(Arrays.asList(lore));
+    }
+
+    public void setAmount(int amount) {
         if (amount < 1) {
             throw new IllegalArgumentException("Amount must be at least 1");
         }
         this.itemStack.setAmount(amount);
-        return this.itemStack.getAmount();
     }
 
     public void setItemStack(ItemStack itemStack) {
