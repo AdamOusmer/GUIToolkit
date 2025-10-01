@@ -13,10 +13,16 @@ public class IntButton extends GuiElement<Integer> {
     private int value;
 
 
-    public IntButton (int x, int y, Icon icon, BiConsumer<Player, ClickType> action) {
+    public IntButton(int x, int y, Icon icon, BiConsumer<Player, ClickType> action) {
         super(x, y, icon, action);
+
         this.value = icon.getAmount();
 
+        List<String> lore = icon.getLore();
+
+        lore.add(0, "§aValeur actuelle : §6" + String.valueOf(value));
+
+        this.getIcon().setLore(lore);
     }
 
     @Override
@@ -26,11 +32,16 @@ public class IntButton extends GuiElement<Integer> {
 
     @Override
     public void setValue(Integer value) {
+
         this.value = value;
 
         List<String> lore = this.getIcon().getLore();
 
-        lore.set(0, "§7Value: §e" + value);
+        if (!lore.isEmpty()) {
+            lore.set(0, "§aValeur actuelle : §6" + value);
+        }
+
+        this.getIcon().setLore(lore);
 
         super.setAmount(value);
     }
@@ -46,7 +57,9 @@ public class IntButton extends GuiElement<Integer> {
             value = Math.max(0, this.value - 1);
         }
 
-        this.setAmount(value);
+        this.setValue(value);
+
+        this.setAmount(value == 0 ? 1 : value);
 
         super.onClick(player, clickType);
     }
