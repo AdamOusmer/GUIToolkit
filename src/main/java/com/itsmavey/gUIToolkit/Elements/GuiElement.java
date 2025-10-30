@@ -75,6 +75,10 @@ public abstract class GuiElement<T> {
         this.icon.setTitle(title);
     }
 
+    public String getTitle() {
+        return this.icon.getTitle();
+    }
+
     public int getAmount() {
         return this.amount;
     }
