@@ -29,6 +29,14 @@ public abstract class GuiElement<T> {
             throw new IllegalArgumentException("Icon can not be null.");
         }
 
+        if (x < 0 || x > 8) {
+            throw new IllegalArgumentException("X must be between 0 and 8");
+        }
+
+        if (y < 0) {
+            throw new IllegalArgumentException("Y must be 0 or greater");
+        }
+
         this.action = action;
         this.x = x;
         this.y = y;
