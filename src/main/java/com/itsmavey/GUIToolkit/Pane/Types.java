@@ -10,7 +10,8 @@ public enum Types {
     FURNACE(2, 1),
     WORKBENCH(3, 3),
     HOPPER(5, 1),
-    PLAYER(9, 4);
+    PLAYER(9, 4),
+    ANVIL(3, 3);
 
     private final int rows;
     private final int columns;
