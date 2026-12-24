@@ -238,3 +238,7 @@ toolkit.open(player, shop);
 toolkit.click(player, 13);
 assertEquals("§bBuy a diamond", player.window().name(13));
 ```
+
+## License
+
+GUIToolkit is free for noncommercial use under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): you may use, change and share it for any noncommercial purpose. Commercial use is not allowed. If you pass it on, alone or inside a plugin, include the license or its URL and the `Required Notice` line at the end of [LICENSE.md](LICENSE.md).
