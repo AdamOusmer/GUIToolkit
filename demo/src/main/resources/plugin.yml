@@ -1,0 +1,8 @@
+name: GUIToolkitDemo
+version: '${project.version}'
+main: com.itsmavey.guidemo.GuiToolkitPlugin
+
+commands:
+  guidemo:
+    description: Opens the GUIToolkit demo menu
+    usage: /<command>

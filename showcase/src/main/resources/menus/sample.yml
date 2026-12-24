@@ -1,0 +1,24 @@
+title: "&6Configured menu"
+type: chest
+layout:
+  - "#########"
+  - "#   d   #"
+  - "####x####"
+items:
+  "#":
+    material: "STAINED_GLASS_PANE:15"
+    name: " "
+  d:
+    material: DIAMOND
+    name: "&bA diamond"
+    lore:
+      - "&7Defined in menus/sample.yml"
+    click:
+      any:
+        - "message: &aYou clicked the configured diamond."
+  x:
+    material: BARRIER
+    name: "&cClose"
+    click:
+      any:
+        - close
