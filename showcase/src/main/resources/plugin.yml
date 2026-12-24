@@ -1,0 +1,9 @@
+name: GUIToolkitShowcase
+version: '${project.version}'
+main: com.itsmavey.showcase.ShowcasePlugin
+
+commands:
+  showcase:
+    description: Opens the GUIToolkit showcase hub
+    usage: /<command>
+    aliases: [hub]
